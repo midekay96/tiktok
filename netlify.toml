@@ -1,0 +1,4 @@
+[[headers]]
+  for = "/*.txt"
+  [headers.values]
+    Content-Type = "text/plain"
