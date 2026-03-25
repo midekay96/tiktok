@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoContent Studio — TikTok Content Automation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --black: #0a0a0a;
+      --white: #f5f0eb;
+      --accent: #ff2d55;
+      --accent2: #00f2ea;
+      --mid: #1a1a1a;
+      --text-muted: #888;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 4rem;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .logo {
+      font-family: 'DM Serif Display', serif;
+      font-size: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+    .logo span { color: var(--accent); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 0.85rem;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--white); }
+
+    /* ── HERO ── */
+    .hero {
+      padding: 7rem 4rem 5rem;
+      max-width: 900px;
+    }
+    .hero-tag {
+      display: inline-block;
+      border: 1px solid var(--accent);
+      color: var(--accent);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.3rem 0.8rem;
+      border-radius: 2px;
+      margin-bottom: 2rem;
+    }
+    h1 {
+      font-family: 'DM Serif Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+      margin-bottom: 1.5rem;
+    }
+    h1 em { color: var(--accent2); font-style: italic; }
+    .hero-sub {
+      font-size: 1.05rem;
+      color: #aaa;
+      max-width: 560px;
+      margin-bottom: 3rem;
+    }
+    .btn {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      border-radius: 3px;
+      transition: opacity 0.2s;
+    }
+    .btn:hover { opacity: 0.85; }
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid #333;
+      color: var(--white);
+      margin-left: 1rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      height: 1px;
+      background: linear-gradient(90deg, var(--accent), var(--accent2), transparent);
+      margin: 0 4rem;
+    }
+
+    /* ── FEATURES ── */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 0;
+      border-top: 1px solid #1e1e1e;
+    }
+    .feature {
+      padding: 3rem 4rem;
+      border-right: 1px solid #1e1e1e;
+      border-bottom: 1px solid #1e1e1e;
+    }
+    .feature:last-child { border-right: none; }
+    .feature-num {
+      font-family: 'DM Serif Display', serif;
+      font-size: 3rem;
+      color: #1e1e1e;
+      line-height: 1;
+      margin-bottom: 1rem;
+    }
+    .feature h3 {
+      font-size: 1rem;
+      font-weight: 500;
+      margin-bottom: 0.75rem;
+    }
+    .feature p { font-size: 0.9rem; color: var(--text-muted); }
+
+    /* ── LEGAL SECTION ── */
+    .legal-section {
+      padding: 5rem 4rem;
+      border-top: 1px solid #1e1e1e;
+      display: grid;
+      grid-template-columns: 240px 1fr;
+      gap: 4rem;
+    }
+    .legal-nav { position: sticky; top: 2rem; align-self: start; }
+    .legal-nav h4 {
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 1.2rem;
+    }
+    .legal-nav a {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-decoration: none;
+      padding: 0.4rem 0;
+      border-left: 2px solid #1e1e1e;
+      padding-left: 1rem;
+      transition: all 0.2s;
+    }
+    .legal-nav a:hover, .legal-nav a.active {
+      color: var(--white);
+      border-color: var(--accent);
+    }
+    .legal-content h2 {
+      font-family: 'DM Serif Display', serif;
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      letter-spacing: -0.02em;
+    }
+    .legal-content h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin: 2rem 0 0.75rem;
+      color: var(--accent2);
+    }
+    .legal-content p {
+      font-size: 0.9rem;
+      color: #999;
+      margin-bottom: 1rem;
+    }
+    .legal-content ul {
+      list-style: none;
+      padding: 0;
+      margin-bottom: 1rem;
+    }
+    .legal-content ul li {
+      font-size: 0.9rem;
+      color: #999;
+      padding: 0.3rem 0 0.3rem 1.2rem;
+      position: relative;
+    }
+    .legal-content ul li::before {
+      content: '—';
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid #1e1e1e;
+      padding: 2.5rem 4rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+    footer a { color: var(--text-muted); text-decoration: none; }
+    footer a:hover { color: var(--white); }
+
+    @media (max-width: 768px) {
+      nav { padding: 1.2rem 1.5rem; }
+      nav ul { display: none; }
+      .hero { padding: 4rem 1.5rem 3rem; }
+      .feature { padding: 2rem 1.5rem; border-right: none; }
+      .legal-section { padding: 3rem 1.5rem; grid-template-columns: 1fr; }
+      .legal-nav { display: none; }
+      .divider { margin: 0 1.5rem; }
+      footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="logo">Auto<span>Content</span>Studio</div>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#privacy">Privacy</a></li>
+      <li><a href="#terms">Terms</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero" id="about">
+    <div class="hero-tag">TikTok Automation Platform</div>
+    <h1>Schedule, post &amp;<br /><em>grow</em> on TikTok.</h1>
+    <p class="hero-sub">
+      AutoContent Studio is a content automation tool that helps creators
+      and businesses schedule, manage, and publish TikTok content at scale
+      using the official TikTok API.
+    </p>
+    <a href="#privacy" class="btn">Privacy Policy</a>
+    <a href="#terms" class="btn btn-ghost">Terms of Use</a>
+  </section>
+
+  <div class="divider"></div>
+
+  <div class="features">
+    <div class="feature">
+      <div class="feature-num">01</div>
+      <h3>Official API Only</h3>
+      <p>We use only the official TikTok Content Posting API. No third-party scraping or unofficial methods.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">02</div>
+      <h3>User-Authorized</h3>
+      <p>All actions are performed on behalf of users who have explicitly authorized access via OAuth 2.0.</p>
+    </div>
+    <div class="feature">
+      <div class="feature-num">03</div>
+      <h3>Transparent Data Use</h3>
+      <p>We collect only what is necessary. Data is never sold or shared with unauthorized third parties.</p>
+    </div>
+  </div>
+
+  <!-- ── LEGAL ── -->
+  <section class="legal-section" id="privacy">
+    <div class="legal-nav">
+      <h4>Legal</h4>
+      <a href="#privacy" class="active">Privacy Policy</a>
+      <a href="#terms">Terms of Use</a>
+      <a href="#contact">Contact</a>
+    </div>
+
+    <div class="legal-content">
+      <h2>Privacy Policy</h2>
+      <p>Last updated: January 2025</p>
+      <p>
+        AutoContent Studio ("we", "our", or "us") operates as a TikTok automation
+        platform. This Privacy Policy explains how we collect, use, and protect your
+        information when you use our service.
+      </p>
+
+      <h3>1. Information We Collect</h3>
+      <ul>
+        <li>TikTok account identifiers provided via OAuth authorization</li>
+        <li>Content metadata (video titles, descriptions, scheduled times)</li>
+        <li>Usage analytics within our platform</li>
+        <li>Contact information if you reach out to us directly</li>
+      </ul>
+
+      <h3>2. How We Use Your Information</h3>
+      <ul>
+        <li>To post content to TikTok on your behalf using the official API</li>
+        <li>To manage your posting schedule and preferences</li>
+        <li>To send service-related notifications and updates</li>
+        <li>To improve our platform features</li>
+      </ul>
+
+      <h3>3. TikTok API Data</h3>
+      <p>
+        We access TikTok data strictly within the scope of permissions you grant via
+        TikTok's OAuth flow. We do not store TikTok access tokens beyond the necessary
+        operational period and do not share your TikTok data with unauthorized parties.
+        Our use of TikTok API complies with the
+        <a href="https://developers.tiktok.com/terms" style="color:var(--accent2)" target="_blank">TikTok Developer Terms of Service</a>.
+      </p>
+
+      <h3>4. Data Retention</h3>
+      <p>
+        We retain your data only as long as your account is active or as needed to
+        provide services. You may request deletion of your data at any time by
+        contacting us.
+      </p>
+
+      <h3>5. Security</h3>
+      <p>
+        We implement industry-standard security practices including encrypted connections
+        (HTTPS), secure credential storage, and access controls to protect your data.
+      </p>
+
+      <h3>6. Your Rights</h3>
+      <ul>
+        <li>Access and review your stored data</li>
+        <li>Request correction of inaccurate data</li>
+        <li>Request deletion of your data</li>
+        <li>Revoke TikTok API access at any time via TikTok settings</li>
+      </ul>
+
+      <h3>7. Contact</h3>
+      <p id="contact">
+        For privacy-related inquiries, contact us at:
+        <a href="mailto:oluwakayodeemmanuel69@gmail.com" style="color:var(--accent2)">oluwakayodeemmanuel69@gmail.com</a>
+      </p>
+
+      <!-- ── TERMS ── -->
+      <h2 style="margin-top:4rem" id="terms">Terms of Use</h2>
+      <p>Last updated: January 2025</p>
+
+      <h3>1. Acceptance of Terms</h3>
+      <p>
+        By using AutoContent Studio, you agree to these Terms of Use and confirm that
+        you have read our Privacy Policy. If you do not agree, please discontinue use.
+      </p>
+
+      <h3>2. Permitted Use</h3>
+      <ul>
+        <li>You must own or have rights to all content you post via our platform</li>
+        <li>You must comply with TikTok's Community Guidelines and Terms of Service</li>
+        <li>You must not use our service for spam, harassment, or illegal content</li>
+        <li>You must be the authorized account holder for any TikTok accounts connected</li>
+      </ul>
+
+      <h3>3. API Usage Compliance</h3>
+      <p>
+        Our service operates under the TikTok Developer API terms. We post content
+        only when explicitly authorized by the account owner. Automated posting is
+        performed transparently and in accordance with TikTok's platform policies.
+      </p>
+
+      <h3>4. Limitation of Liability</h3>
+      <p>
+        AutoContent Studio is not responsible for content posted by users. We provide
+        scheduling infrastructure only. Content responsibility remains with the user.
+      </p>
+
+      <h3>5. Modifications</h3>
+      <p>
+        We reserve the right to update these terms. Continued use after changes
+        constitutes acceptance of the updated terms.
+      </p>
+    </div>
+  </section>
+
+  <footer>
+    <div>© 2025 AutoContent Studio. All rights reserved.</div>
+    <div>
+      <a href="#privacy" style="margin-right:1.5rem">Privacy Policy</a>
+      <a href="#terms" style="margin-right:1.5rem">Terms of Use</a>
+      <a href="mailto:privacy@autocontentstudio.com">Contact</a>
+    </div>
+  </footer>
+
+</body>
+</html>
