@@ -1,3 +1,6 @@
 {
-  "version": 2
+  "version": 2,
+  "rewrites": [
+    { "source": "/tiktokOeBI25Ctu8iEbGVjOJ0llDIR1qZ0vGW4.txt", "destination": "/tiktokOeBI25Ctu8iEbGVjOJ0llDIR1qZ0vGW4.txt" }
+  ]
 }
