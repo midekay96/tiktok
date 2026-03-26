@@ -8,12 +8,12 @@
   ],
   "routes": [
     {
-      "src": "/tiktok1zxt775b8LhajLL4D1mxd8nnnkvDrCB2.txt",
+      "src": "/public/tiktok1zxt775b8LhajLL4D1mxd8nnnkvDrCB2.txt",
       "headers": {
         "Content-Type": "text/plain",
         "Cache-Control": "no-cache"
       },
-      "dest": "/tiktok1zxt775b8LhajLL4D1mxd8nnnkvDrCB2.txt"
+      "dest": "/public/tiktok1zxt775b8LhajLL4D1mxd8nnnkvDrCB2.txt"
     },
     {
       "src": "/(.*)",
